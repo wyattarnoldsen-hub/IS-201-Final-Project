@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Project</title>
+    <link rel="stylesheet" type="text/css" href="../css/Fromscratch.css">
+</head>
+<body id="top">
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="#" class="logo">Wyatt Arnoldsen's God's Creations Guide</a>
+        </div>
+        <div class="nav-right">
+            <a href="resume.html">Resume</a>
+            <a href="index.html">Professional Page</a>
+            <a href="game.html">Game</a>
+        </div>
+    </nav>
+    <div class="header">
+        <h1>Why?</h1>
+        <p>I've always had a passion for God's creations, and it's hard to comprehend that He made this 
+            beautiful world just for us. I feel closer to God when I'm surrounded by the works of His hands, and
+            there's no better place to feel it than in beautiful Utah!</p>
+    </div>
+    <div class="content" id="places">
+        <h2>Top Places</h2>
+        <ol>
+            <li>Zion National Park
+                <ul>
+                    <li>Kolob Canyons</li>
+                    <li>Checkerboard Mesa</li>
+                    <li>Angel's Landing</li>
+                </ul>
+            </li>
+            <li>Wasatch Mountains
+                <ul>
+                    <li>Lake Hardy</li>
+                    <li>Silver Lake Glance</li>
+                    <li>Brighton</li>
+                </ul>
+            </li>
+            <li>Skyline Drive
+                <ul>
+                    <li>Horseshoe Mountain</li>
+                    <li>Pete's Hole</li>
+                    <li>Joe's Valley</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+    <!-- Images -->
+    <div class="image-row">
+        <img src="../assets/img/20260321_134823.jpg" alt="Photo 1">
+        <img src="../assets/img/20250830_134744.jpg" alt="Photo 2">
+        <img src="../assets/img/20250614_121215.jpg" alt="Photo 3">
+    </div>
+    <!-- Video -->
+    <div class="content" id="video">
+        <h2>Video of Beautiful Kolob Hike</h2>
+        <iframe width="560" height="315"
+            src="https://www.youtube.com/embed/f8mZDqvMoj8"
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+        </iframe>
+    </div>
+<!-- Tableau -->
+    <div class="tableau-section">
+    <h2>Energy Consumption Dashboard</h2>
+
+    <div class='tableauPlaceholder' id='viz1776891543517' style='position: relative'>
+        <noscript>
+            <a href='#'>
+                <img alt='Dashboard'
+                src='https://public.tableau.com/static/images/US/USPowerConsumption-B2VB2026Week7/Dashboard/1_rss.png'
+                style='border: none' />
+            </a>
+        </noscript>
+
+        <object class='tableauViz' style='display:none;'>
+            <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+            <param name='embed_code_version' value='3' />
+            <param name='site_root' value='' />
+            <param name='name' value='USPowerConsumption-B2VB2026Week7/Dashboard' />
+            <param name='tabs' value='no' />
+            <param name='toolbar' value='yes' />
+            <param name='static_image' value='https://public.tableau.com/static/images/US/USPowerConsumption-B2VB2026Week7/Dashboard/1.png' />
+            <param name='animate_transition' value='yes' />
+            <param name='display_static_image' value='yes' />
+            <param name='display_spinner' value='yes' />
+            <param name='display_overlay' value='yes' />
+            <param name='display_count' value='yes' />
+            <param name='language' value='en-US' />
+        </object>
+    </div>
+
+    <script type='text/javascript'>
+        var divElement = document.getElementById('viz1776891543517');
+        var vizElement = divElement.getElementsByTagName('object')[0];
+
+        if (divElement.offsetWidth > 800) {
+            vizElement.style.width='1200px';
+            vizElement.style.height='1027px';
+        } else if (divElement.offsetWidth > 500) {
+            vizElement.style.width='1200px';
+            vizElement.style.height='1027px';
+        } else {
+            vizElement.style.width='100%';
+            vizElement.style.height='777px';
+        }
+
+        var scriptElement = document.createElement('script');
+        scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+        vizElement.parentNode.insertBefore(scriptElement, vizElement);
+    </script>
+</div>
+<!-- Footer -->
+    <div class="footer">
+        <p>&copy; 2026 Wyatt Arnoldsen</p>
+        <a href="#top" class="back-to-top">Back to top</a>
+    </div>
+</body>
+</html>

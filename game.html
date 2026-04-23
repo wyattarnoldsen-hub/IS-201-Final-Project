@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Utah Arch Quiz Game</title>
+
+<style>
+    body {
+        font-family: cursive;
+        margin: 0;
+        background: #f4f4f4;
+        text-align: center;
+    }
+
+    h1 {
+        background: #1f1f1f;
+        color: white;
+        padding: 20px;
+        margin: 0;
+    }
+
+    .game-box {
+        max-width: 700px;
+        margin: 40px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    img {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    button {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+        padding: 12px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        background: #1f1f1f;
+        color: white;
+    }
+
+    button:hover {
+        background: #444;
+    }
+
+    .result {
+        margin-top: 10px;
+        font-size: 1.2rem;
+        font-weight: bold;
+    }
+
+    .next {
+        background: #0077cc;
+        margin-top: 20px;
+    }
+
+    .score-box {
+        font-size: 1.5rem;
+        margin-top: 20px;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Arch Guessing Game</h1>
+<p class="subtitle">Did you visit my professional page to learn about these arches???</p>
+
+<div class="game-box">
+
+    <img id="archImage" src="" alt="Arch Image">
+
+    <div id="options"></div>
+
+    <div class="result" id="result"></div>
+
+    <button class="next" onclick="nextQuestion()">Next</button>
+
+    <div class="score-box" id="scoreBox"></div>
+
+</div>
+
+<script>
+const questions = [
+    {
+        image: "../assets/img/Kolob-Arch-4.jpg",   // <-- PUT YOUR OWN IMAGE FILE HERE
+        answer: "Kolob Arch",
+        options: ["Kolob Arch", "Wall Arch", "Skyline Arch", "Delicate Arch"]
+    },
+    {
+        image: "../assets/img/UTbrimhall.jpg", // <-- PUT YOUR OWN IMAGE FILE HERE
+        answer: "Brimhall Arch",
+        options: ["Boardwalk Arch", "Brimhall Arch", "Double Arch", "Eye of Sauran Arch"]
+    },
+    {
+        image: "../assets/img/ring-arch.jpg", // <-- PUT YOUR OWN IMAGE FILE HERE
+        answer: "Ring Arch",
+        options: ["Reese Arch", "Inchworm Arch", "Daredevil Arch", "Ring Arch"]
+    },
+     {
+        image: "../assets/img/kolob-fig07.jpg", // <-- PUT YOUR OWN IMAGE FILE HERE
+        answer: "Kolob Arch again",
+        options: ["2nd largest arch", "Top of Delicate Arch", "Kolob Arch again", "That's fake"]
+    }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+    answered = false;
+
+    if (current >= questions.length) {
+        showScore();
+        return;
+    }
+
+    let q = questions[current];
+
+    document.getElementById("archImage").src = q.image;
+    document.getElementById("result").innerText = "";
+
+    let optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    q.options.forEach(option => {
+        let btn = document.createElement("button");
+        btn.innerText = option;
+        btn.onclick = () => checkAnswer(option);
+        optionsDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer(selected) {
+    if (answered) return;
+
+    let q = questions[current];
+
+    if (selected === q.answer) {
+        document.getElementById("result").innerText = "✅ Correct!";
+        document.getElementById("result").style.color = "green";
+        score++;
+    } else {
+        document.getElementById("result").innerText = "❌ Incorrect!";
+        document.getElementById("result").style.color = "red";
+    }
+
+    answered = true;
+}
+
+function nextQuestion() {
+    current++;
+    loadQuestion();
+}
+
+function showScore() {
+    document.querySelector(".game-box").innerHTML = `
+        <h2>Game Complete!</h2>
+        <p>Your Score:</p>
+        <h1>${score} / ${questions.length}</h1>
+        <p>${score === 3 ? "Perfect score! 🏆" : "Nice job exploring Utah arches!"}</p>
+        <button onclick="location.reload()">Play Again</button>
+    `;
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

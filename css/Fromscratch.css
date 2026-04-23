@@ -1,0 +1,112 @@
+body {
+    padding-top: 60px;
+    font-family: cursive;
+    color: #222;
+    margin: 0;
+}
+
+.navbar {
+    width: 100%;
+    padding: 1rem 2rem;
+    background-color: #1f1f1f;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+       box-sizing: border-box;
+}
+
+.nav-left .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-family: cursive;
+    text-decoration: none;
+    color: #e4e4e4;
+}
+
+.nav-right a {
+    margin-left: 2rem;
+    color: #e4e4e4;
+    font-family: cursive;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.nav-right a:hover {
+    color: white;
+    text-shadow: 5px rgba(255, 255, 255, 0.4);
+}
+
+.header {
+    background-image: url("../assets/img/demo-image-02.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: rgb(0, 0, 0);
+    padding: 120px 20px;
+    text-align: center;
+}
+
+.header p {
+    max-width: 700px;   /* controls how wide the paragraph can get */
+    margin: 0 auto;     /* centers it horizontally */
+}
+
+.content {
+    padding: 40px;
+    margin: 20px;
+    background: white; 
+}
+
+.image-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.image-row img {
+    width: 30%;
+}
+
+#video {
+    text-align: center;
+}
+
+#video iframe {
+    display: block;
+    margin: 0 auto;
+}
+
+.tableauPlaceholder {
+    margin: 0 auto;
+}
+
+.tableau-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 40px 0;
+}
+
+.tableauPlaceholder {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #111;
+    color: white;
+}
+
+.back-to-top {
+    color: white;
+}
